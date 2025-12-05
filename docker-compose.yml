@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  resilient-service:
+    build: .
+    container_name: logging_optimista_demo
+    # VOLUMEN: Esto es lo más importante.
+    # Mapea la carpeta ./data de tu PC a /data dentro del contenedor.
+    # Si el contenedor muere, los archivos en ./data sobreviven.
+    volumes:
+      - ./data:/data
+
+    # POLÍTICA DE REINICIO:
+    # Esto simula el "Watchdog" o sistema de alta disponibilidad.
+    # Si el proceso muere (exit 1), Docker lo revive automáticamente.
+    deploy:
+      restart_policy:
+        condition: on-failure
+        delay: 3s # Espera 3 segundos antes de revivirlo para que podamos leer el log

@@ -1,0 +1,8 @@
+## 1:
+docker-compose down -v
+
+ELIMINA LOS VOLUMNES Y IMAGENES QUE TENGAS
+PARA ESTAR MAS SEGUROS DE QUE FUNCIONARA
+
+## 2:
+docker-compose up -d --build
